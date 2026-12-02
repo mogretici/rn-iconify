@@ -1,3 +1,9 @@
+## [5.0.1](https://github.com/mogretici/rn-iconify/compare/v5.0.0...v5.0.1) (2026-12-02)
+
+### Bug Fixes
+
+- **types:** compile under React Native 0.87+ Strict TypeScript API ([#25](https://github.com/mogretici/rn-iconify/issues/25)) ([9743570](https://github.com/mogretici/rn-iconify/commit/9743570ea5b39f379fdbedca8ea24b05fd58f92f))
+
 # [5.0.0](https://github.com/mogretici/rn-iconify/compare/v4.5.0...v5.0.0) (2026-09-14)
 
 ### Features
