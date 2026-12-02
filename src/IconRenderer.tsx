@@ -39,7 +39,7 @@ import { useIconAnimation } from './animated/useIconAnimation';
 import { ConfigManager } from './config';
 import { IconLoadError } from './errors';
 import { useAccessibility } from './accessibility/AccessibilityProvider';
-import type { IconRendererProps } from './types';
+import type { ForwardedIcon, ForwardedIconComponent, IconRef, IconRendererProps } from './types';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -165,8 +165,10 @@ const MIN_TOUCH_TARGET = 44;
 // IconRenderer component
 // ---------------------------------------------------------------------------
 
-export const IconRenderer = React.memo(
-  React.forwardRef<View, IconRendererProps>(function IconRenderer(
+export const IconRenderer: ForwardedIconComponent<IconRendererProps> = React.memo<
+  ForwardedIcon<IconRendererProps>
+>(
+  React.forwardRef<IconRef, IconRendererProps>(function IconRenderer(
     {
       iconName,
       size = 24,
@@ -486,7 +488,7 @@ export const IconRenderer = React.memo(
       if (hasAnimation) {
         return wrapContent(
           <Animated.View
-            ref={ref as React.Ref<Animated.LegacyRef<View>>}
+            ref={ref}
             style={[
               styles.container,
               {
@@ -511,7 +513,7 @@ export const IconRenderer = React.memo(
       if (useFadeIn) {
         return wrapContent(
           <Animated.View
-            ref={ref as React.Ref<Animated.LegacyRef<View>>}
+            ref={ref}
             style={[
               styles.container,
               {

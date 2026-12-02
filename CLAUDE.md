@@ -118,7 +118,7 @@ Two things keep that from happening again:
 - `scripts/icon-aliases.ts` keeps renamed names, emitting them as
   `oldName: 'currentName'`. `createIconSet` resolves a string value to the icon
   it points at, so the old name keeps working. It also keeps icons Iconify has
-  *hidden* — those left the listing but the API still serves valid SVG for
+  _hidden_ — those left the listing but the API still serves valid SVG for
   them, so removing them takes working icons away for a decision upstream did
   not make. One sync would have dropped 152 of them from `solar` alone.
 - `scripts/report-icon-changes.ts` compares the names before and after a run.
@@ -159,6 +159,31 @@ reaches for one of those passes here and fails on a device — `DOMException`
 did exactly that. When testing behaviour around an API the runtime may not
 have, delete the global for the duration of the test rather than trusting the
 environment.
+
+## Types against applications' React Native
+
+The `react-native` export condition points at `src/`, so an application
+compiles this source against its own React Native and React types, not the
+0.74 / React 18 ones `npm run typecheck` uses. React Native 0.87 made the Strict
+TypeScript API the default — `View` became a function component whose ref is a
+`ViewInstance`, `Animated.LegacyRef` went away — and 5.0.0 failed to compile in
+applications while every check here was green.
+
+`type-tests/react-native-<version>/` each pin one release with its React types
+and map them over the whole program. The roots are the entry points the
+condition exposes, plus `type-tests/usage.tsx`, which passes a ref the way an
+application would.
+
+```bash
+npm ci --prefix type-tests/react-native-0.86
+npm ci --prefix type-tests/react-native-0.88
+npm run typecheck:react-native
+```
+
+Name a View's ref as `IconRef` (`ComponentRef<typeof View>`), never `View` or
+`ViewInstance`: the first is wrong from 0.87, the second does not exist before
+it. Public component types are written out (`ForwardedIconComponent`) so the
+declarations carry the alias instead of inlining the build's `View`.
 
 ## Peer Dependencies
 

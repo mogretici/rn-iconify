@@ -98,7 +98,7 @@ export interface Spec extends TurboModule {
  */
 export function getNativeIconifyModule(): Spec | null {
   try {
-    return TurboModuleRegistry.get<Spec>('RNIconify');
+    return TurboModuleRegistry.get<Spec>('RNIconify') ?? null;
   } catch {
     return null;
   }

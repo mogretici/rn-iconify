@@ -9,10 +9,9 @@
  */
 
 import React from 'react';
-import { type View } from 'react-native';
 import { IconRenderer } from './IconRenderer';
 import { useMergedIconProps } from './theme';
-import type { IconProps } from './types';
+import type { ForwardedIcon, ForwardedIconComponent, IconProps, IconRef } from './types';
 
 /**
  * Capitalize first letter of a string
@@ -111,12 +110,12 @@ function findClosestMatch(name: string, validNames: string[]): string | null {
 export function createIconSet<T extends string>(
   prefix: string,
   iconNames: Readonly<Record<string, IconNameValue>>
-) {
+): ForwardedIconComponent<IconProps<T>> {
   // Cache valid names for fuzzy matching (only computed once per icon set)
   let cachedValidNames: string[] | null = null;
 
-  const IconComponent = React.memo(
-    React.forwardRef<View, IconProps<T>>(function IconComponent(
+  const IconComponent = React.memo<ForwardedIcon<IconProps<T>>>(
+    React.forwardRef<IconRef, IconProps<T>>(function IconComponent(
       { name, accessibilityLabel, ...restProps },
       ref
     ) {

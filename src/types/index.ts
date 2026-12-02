@@ -1,7 +1,42 @@
-import type { ReactNode } from 'react';
-import type { ViewStyle, StyleProp } from 'react-native';
+import type {
+  ComponentRef,
+  ForwardRefExoticComponent,
+  MemoExoticComponent,
+  PropsWithoutRef,
+  ReactNode,
+  RefAttributes,
+} from 'react';
+import type { View, ViewStyle, StyleProp } from 'react-native';
 import type { PlaceholderType } from '../placeholder/types';
 import type { AnimationType, AnimationEasing } from '../animated/types';
+
+/**
+ * What a ref on an icon receives: the View it renders.
+ *
+ * Derived from `View` rather than named. Up to React Native 0.86, `View` is a
+ * class and is its own instance type. From 0.87 the default types are the
+ * Strict TypeScript API, where `View` is a function component and its ref is a
+ * `ViewInstance`, a name the earlier releases do not export.
+ */
+export type IconRef = ComponentRef<typeof View>;
+
+/**
+ * An icon component that forwards its ref to that View.
+ */
+export type ForwardedIcon<P> = ForwardRefExoticComponent<
+  PropsWithoutRef<P> & RefAttributes<IconRef>
+>;
+
+/**
+ * The memoised form of {@link ForwardedIcon}, which is what icon components are.
+ *
+ * Written out so that declarations name `IconRef` and leave it to be resolved
+ * against the application's React Native, instead of inlining whatever `View`
+ * meant in the release the package was built with. Pass `ForwardedIcon<P>` to
+ * `React.memo` explicitly: React 19's types otherwise pick the overload that
+ * returns a `NamedExoticComponent`, while React 18's pick this one.
+ */
+export type ForwardedIconComponent<P> = MemoExoticComponent<ForwardedIcon<P>>;
 
 /**
  * Icon transformation rotation values (degrees)

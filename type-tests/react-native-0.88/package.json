@@ -1,0 +1,11 @@
+{
+  "name": "rn-iconify-type-test-react-native-0.88",
+  "private": true,
+  "description": "Type-checks rn-iconify's TypeScript source against React Native 0.88, whose default types are the Strict TypeScript API.",
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "react-native": "0.88.1",
+    "react-native-svg": "15.16.2"
+  }
+}

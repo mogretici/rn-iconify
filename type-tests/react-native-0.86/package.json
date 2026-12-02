@@ -1,0 +1,11 @@
+{
+  "name": "rn-iconify-type-test-react-native-0.86",
+  "private": true,
+  "description": "Type-checks rn-iconify's TypeScript source against React Native 0.86, the last release whose default types are the legacy API.",
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "react": "19.2.9",
+    "react-native": "0.86.3",
+    "react-native-svg": "15.16.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$comment": [
+    "The package's react-native export condition points at src/, so an application",
+    "type-checks this source against its own React Native and React types, not the",
+    "ones this repository develops with. Each directory here pins one React Native",
+    "release and maps react, react-native and react-native-svg to its own copies,",
+    "for every file in the program, including the declarations of react-native-svg.",
+    "The roots are the entry points the react-native condition exposes, so the",
+    "program is what an application compiles: the CLI, Babel and Metro code is not",
+    "part of it. lib matches expo/tsconfig.base, the configuration of the",
+    "application this check was written for. types is empty because the root",
+    "node_modules/@types holds React 18's types, and loading two versions of React's",
+    "types at once is an error that says nothing about src."
+  ],
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
+    "types": []
+  },
+  "files": [
+    "../src/index.ts",
+    "../src/navigation/index.ts",
+    "../src/animated/index.ts",
+    "../src/dev/index.ts",
+    "./usage.tsx"
+  ],
+  "include": []
+}

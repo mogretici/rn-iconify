@@ -71,6 +71,40 @@ jobs:
       - name: Run tests
         run: npm test
 
+  # The react-native export condition points applications at src/, so they
+  # type-check it against their own React Native. 0.87 made the Strict
+  # TypeScript API the default, and 5.0.0 failed to compile there while every
+  # check here passed against 0.74. One job per release that changed the types.
+  react-native-types:
+    name: Typecheck against React Native ${{ matrix.react-native }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        react-native: ['0.86', '0.88']
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            type-tests/react-native-${{ matrix.react-native }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install React Native ${{ matrix.react-native }} types
+        run: npm ci --prefix type-tests/react-native-${{ matrix.react-native }} --ignore-scripts --no-audit --no-fund
+
+      - name: Run type check
+        run: npx tsc -p type-tests/react-native-${{ matrix.react-native }}
+
   build:
     name: Build & Validate Package
     runs-on: ubuntu-latest
