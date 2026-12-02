@@ -55,6 +55,17 @@ describe('NativeRNIconify', () => {
       expect(result).toBeNull();
     });
 
+    // React Native 0.87 and later type the registry's answer as possibly
+    // undefined; the accessor promises Spec or null.
+    it('returns null when the registry answers undefined', () => {
+      mockGet.mockReturnValue(undefined);
+
+      const { getNativeIconifyModule } = loadModule();
+      const result = getNativeIconifyModule();
+
+      expect(result).toBeNull();
+    });
+
     it('returns null when TurboModuleRegistry.get throws', () => {
       mockGet.mockImplementation(() => {
         throw new Error('TurboModules not available');

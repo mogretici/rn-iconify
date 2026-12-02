@@ -1,0 +1,11 @@
+{
+  "$comment": "React Native 0.86 is the last release whose default types are the legacy API.",
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react-native": ["./node_modules/react-native/types/index.d.ts"],
+      "react-native-svg": ["./node_modules/react-native-svg"]
+    }
+  }
+}

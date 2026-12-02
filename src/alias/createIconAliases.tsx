@@ -4,7 +4,6 @@
  */
 
 import React from 'react';
-import { type View } from 'react-native';
 import { IconRenderer } from '../IconRenderer';
 import { useMergedIconProps } from '../theme';
 import { IconAliasProvider as BaseProvider } from './IconAliasContext';
@@ -16,6 +15,7 @@ import type {
   CreateIconAliasesConfig,
   IconAliasResult,
 } from './types';
+import type { IconRef } from '../types';
 
 /**
  * Validate that all alias values are valid icon names
@@ -125,7 +125,7 @@ export function createIconAliases<T extends IconAliasMap>(
    * Uses rest spread to forward ALL props (press, animation, className, etc.)
    */
   const TypedIcon = React.memo(
-    React.forwardRef<View, GenericIconProps<AliasName<T>>>(function TypedIcon(
+    React.forwardRef<IconRef, GenericIconProps<AliasName<T>>>(function TypedIcon(
       { name, accessibilityLabel, ...restProps },
       ref
     ) {

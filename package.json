@@ -119,6 +119,7 @@
   "scripts": {
     "build": "bob build && tsx scripts/finalize-package.ts",
     "typecheck": "tsc --noEmit",
+    "typecheck:react-native": "tsc -p type-tests/react-native-0.86 && tsc -p type-tests/react-native-0.88",
     "check:docs": "tsx scripts/check-docs-imports.ts",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "lint:fix": "eslint \"**/*.{js,ts,tsx}\" --fix",
